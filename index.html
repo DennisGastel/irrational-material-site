@@ -7,9 +7,6 @@
 
 [hidden]{display:none!important}
 #odd{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:none;background:none;cursor:pointer}
-#gate{margin-top:14px}
-#phrase{background:none;color:var(--ivory);text-align:center;font:16px monospace;letter-spacing:.22em;outline:none;border:0;width:min(210px,70vw)}
-#note{display:block;font-size:11px;color:#c1aa94;margin:8px 0}
 #collection{grid-row:2;text-align:center}
 #covers{display:flex;justify-content:center;gap:clamp(24px,9vw,160px)}
 figure{margin:0;width:clamp(112px,30vw,230px)}
@@ -43,9 +40,9 @@ figcaption{margin-top:10px;font-size:12px}
 #collection h2:focus{outline:none}
 @media(prefers-reduced-motion:reduce){#covers figure{transition:none}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230a0a0a%22/%3E%3Cpath%20fill%3D%22%23dfdbce%22%20d%3D%22M3%203h11v11H3zM18%203h11v11H18zM3%2018h11v11H3z%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2211%22%20height%3D%2211%22%20fill%3D%22%23dfdbce%22%20transform%3D%22rotate%2819%2023.5%2023.5%29%22/%3E%3C/svg%3E%0A"></head><body><main id="stage" tabindex="0" aria-label="Irrational Material. Hold Space or press and hold to align the squares."><canvas id="noise" aria-hidden="true"></canvas><section class="intro" aria-label="Irrational Material. some noise is good"><h1><span id="typed">irrational material</span><span id="cursor" aria-hidden="true"></span></h1><p id="tag">some noise is good</p>
-<form id="gate" hidden><input id="phrase" type="password" aria-label="Password" autocomplete="off" enterkeyhint="go" required maxlength="128"><output id="note" aria-live="polite"></output></form></section>
+</section>
 <button id="odd" aria-label="Open entrance" hidden></button>
-<section id="collection" hidden><h2 tabindex="-1">01 / Irrational Material</h2><div id="covers"></div><button id="back">← return</button></section><nav class="worlds" aria-label="Other projects"><a href="https://meand.world/">meand</a><span aria-hidden="true">·</span><a href="https://irrationalmaterial.space/" aria-current="page">irrational material</a><span aria-hidden="true">·</span><a href="https://powderbunnies.com/">powder bunnies</a></nav></main>
+<section id="collection" hidden><h2 tabindex="-1">01 / Irrational Material</h2><div id="covers"><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M8 60H34L48 27L69 93L83 60H112"/></svg><figcaption>Signal</figcaption></figure><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><circle cx="60" cy="60" r="44"/><path d="M60 16V60L87 76"/></svg><figcaption>Time</figcaption></figure><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M9 47H72A15 15 0 1 0 57 32M20 61H92A15 15 0 1 0 77 46M8 75H62A15 15 0 1 1 47 90"/></svg><figcaption>Wind</figcaption></figure><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path fill="currentColor" stroke="none" d="M19 19H54V54H19ZM66 19H101V54H66ZM19 66H54V101H19Z"/><rect x="67" y="67" width="33" height="33" transform="rotate(19 83 83)"/></svg><figcaption>Noise</figcaption></figure><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path d="M12 84H108M30 84A30 30 0 0 1 90 84M60 17V40M12 36L29 53M108 36L91 53M31 99H89"/></svg><figcaption>Renaissance</figcaption></figure><figure><svg viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4"><path fill="currentColor" stroke="none" d="M78 17A46 46 0 1 0 104 79A42 42 0 0 1 78 17Z"/></svg><figcaption>Dark</figcaption></figure></div><button id="back">← return</button></section><nav class="worlds" aria-label="Other projects"><a href="https://meand.world/">meand</a><span aria-hidden="true">·</span><a href="https://irrationalmaterial.space/" aria-current="page">irrational material</a><span aria-hidden="true">·</span><a href="https://powderbunnies.com/">powder bunnies</a></nav></main>
 <script>
 const stage=document.querySelector('#stage'), canvas=document.querySelector('#noise')
 const ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -55,11 +52,11 @@ let cells=[],spacing,w,h,px=-999,py=-999,held=null,frame=0,last=0
 function request(){if(!frame)frame=requestAnimationFrame(draw)}
 
 const byId=id=>document.getElementById(id)
-const oddButton=byId('odd'),gate=byId('gate'),phrase=byId('phrase'),note=byId('note')
+const oddButton=byId('odd')
 const intro=document.querySelector('.intro'),collection=byId('collection'),covers=byId('covers')
-let timer,armed=false,attempt=0,typing=true
+let timer,armed=false,typing=true
 function arm(){
-  if(!gate.hidden||!collection.hidden)return
+  if(!collection.hidden)return
   armed=true;oddButton.hidden=false; request()
 }
 function layout(){
@@ -93,7 +90,7 @@ function draw(now){
   for(const c of cells){
     const d=Math.hypot(px-c.x,py-c.y)
     const t=Math.max(0,Math.min(1,2-d/(spacing*3.5)))
-    const target=held!==null||armed||!gate.hidden?1:t*t*(3-2*t)
+    const target=held!==null||armed?1:t*t*(3-2*t)
     c.amount+=reduced.matches?target-c.amount:(target-c.amount)*(1-Math.exp(-dt/(target>c.amount?100:380)))
     if(Math.abs(target-c.amount)<.002)c.amount=target
     else moving=true
@@ -118,7 +115,7 @@ function release(){clearTimeout(timer);held=null;clearPoint()}
 stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.target.closest('nav'))point(e)})
 stage.addEventListener('pointerleave',clearPoint)
 stage.addEventListener('pointerdown',e=>{
-  if(!gate.hidden||!collection.hidden||e.target.closest('button'))return
+  if(!collection.hidden||e.target.closest('button'))return
   if(armed){armed=false;oddButton.hidden=true;request();return}
   if(e.button||!e.isPrimary||e.target.closest('nav'))return
   timer=setTimeout(arm,450);held=e.pointerId;stage.setPointerCapture(held);point(e)
@@ -128,7 +125,7 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])
 addEventListener('blur',release)
 addEventListener('keydown',e=>{
   if(e.key==='Escape'){reset();return}
-  if(!gate.hidden||!collection.hidden)return
+  if(!collection.hidden)return
   if(e.code==='Space'&&[stage,document.body].includes(e.target)){
     e.preventDefault();if(!e.repeat){held='space';timer=setTimeout(arm,450);request()}
   }
@@ -212,35 +209,19 @@ function wireSymbols(){
   })
 }
 function reset(){
-  attempt++;release();armed=false;oddButton.hidden=true
-  stage.classList.remove('inside');collection.hidden=true;stopMotion();covers.replaceChildren()
-  gate.hidden=true;phrase.value='';note.textContent='';intro.hidden=false;tag.hidden=false
+  release();armed=false;oddButton.hidden=true
+  stage.classList.remove('inside');collection.hidden=true;stopMotion()
+  intro.hidden=false
   stage.focus()
 }
 oddButton.onclick=()=>{
   finishTyping();release();armed=false;oddButton.hidden=true
-  tag.hidden=true;gate.hidden=false;phrase.focus()
+  intro.hidden=true
+  stage.classList.add('inside')
+  collection.hidden=false
+  collection.querySelector('h2').focus()
 }
-async function decrypt(text){
-  const bytes=Uint8Array.from(atob('/JQjYYD2PV6jpM0D5dJZh5wfr0+XSUJu3EPD2ATnrYQ8anW7YoMqsB7F9O9972C2MNprQkHk5eaFDVQ52ZSDercIIfjZvJ3J866UIbpkigLy+wAwgDyqi53jbGW7dnn/NnVp7RLMsgw1MeFsu8YYjIgJRuMxBVXLgUwlo9EjgVGRsNNlZg8vjekgLb7A3xSaRco/7riYN1JBPH/RhSQO5bkiAeow5BTJ5rXi7p7KhBWM6N2Hh9C0QbQje/jvGLUYcMoTJ9mNyxgM/1AcVNBcwuKWGbawBhmzUI8e2H4ZXiDkgxXuuClIOl6dG+LGbjrFpYlbvLY3q0qScidDGBUq0KTinwoevaN2AYECoA3ZtHWmPOzsh9ioPFF7J8xheS8zzrxF2ELn0YCPVNDAJ7HQmVO6dKTVlb8rubek/fCJXtoKbQmnF8y5KIQ3hJKU9ucXE+EBS4NFcsjohKRZI3BfUkCGqCPv/C3dP+vdGgGVPIJ52wsl6UKFcAgHD6A1B9kRD1d8NALHmmOZss5HO7QVy+cA7VkZaLviLafBvyYWSOsbX+DlW3lReoi8OrVEMlk/HGo26pZjFkvdyBjnjwmtugLo1mhRHM9Y02H/3ShnpWAEY24X1I1Kn26U0aKU4XSAFJAeZRIuTHtahjjW1/fNCSxkHMM7Oosm8SO8BtBYHLtMuXzN7IB9eMH6aZ3mRN8fEcRvo9en9HgSuFw6kYqmHw/ke7iwTK1rbR9LElUEzcKbBdOQ9CuOIRAd2RQW7ClRKIF04kpN44oyE0mhFQy+Kg+xXgVLqBwwdHIW2FJPuUS3BWKMOTJLsNd3r6doFA8SPES+GseVb/9dzy1b2K99CrZfoBaHu528435+2B62QmwikoIfKeXWyMdfZ3lTu1zMkAqMiAHKlWPULzu0l2MjT/a9/CGOal2WKIayUgCEirgFQe1evBdsi0kV0c1El2ss9JdMnFq/kaFELSSef6G5PVsLqAMgBE2ROrWzu411veV2HFMYLj1w2TrVn+wQmGPYqi1CuJ4j0O1CHaDqaPuk44GzLdHljaRiefHDpRKedDRk10qG1Lzjto6KPCMhIGVYEhsEZLqeoRtVjW+qvjsLcE69u2f1zRGpJDb+kmF7ngJa/DcHZEiUGLFrZBdwHMoF4xIryn1GrOx7mPDUPN33z9uSpj/vom1FGAxLcx6rbxK5/DfXfnHyZ/R4p2/KFjBZYB3/oj50g2viLZg2Snmaogb81kdfLaUm/tvDkYc1VLTB0fDVhsrSywrZx7c6GZVmnl8JIHTxclhC/HBAz6MhAcOwnI3k5Yct+ZSEHenshjiXk1KgYTI1mDvQACG1XaREg3IL31xYmlERZ/bIgDrdds74Tvv5HOeeC0o5tbJlr9Bvk7Cu2gqu5Mr3rwFEae14hjlQYV82gTzkT/tvFZMy8PZkrXIGYn03tTJPixXl1CiayDHfEdw9YPoJbXb8C/4f33yPFrkjhJ+8kJmE+rlySGUaqhyxaG6yIlZKAsQz+8pbp2PTTripcb+OtjFEn1cagbTMEi1nrN3o93C02Tyh2Gs+XHqASRmmwQZev3RhBMZ85uCvYp6uc5NUbGLmKcuUFkLKBbdd7BpUyFGsGayRuxnjqjobWyRotAE/vvC3Ul7bfqwIGA3Mh4c2SZvvD7Aasy1NnJNkA/eR8LCCOQdREWdg3wCzR3BYcmGwFNXtozNxvdoHOwvZr72naY+bOW85zEERIGbv8/MbGwHrnZu9PAB4aA2MO+yu0eoFpNVvTh5u9cMcLCj9SRRiyYQ8FVgq88vPYCBJIqdepoURwaGZPzBZN/z/Kzpsct7fyg66vRj4pZ0/rPrScxm+yitOueh/7TwuXDw6ZCKEEsE9MJZtcmWlA5x7lW72g7eKIyhQo1i7xQyT1q53wTMQds02Smw2it8m77EkKVvmt4x2YEG2uc4gasjGlMfEumf89EMOBkPyryYdNM5J/OQB+mtNj5F6'),c=>c.charCodeAt(0))
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(text),'PBKDF2',false,['deriveKey'])
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
-  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28)))
-}
-gate.onsubmit=async e=>{
-  e.preventDefault()
-  const id=++attempt
-  note.textContent=''
-  if(!window.crypto?.subtle){note.textContent='Open in a secure browser.';return}
-  try{
-    const html=await decrypt(phrase.value)
-    if(id!==attempt)return
-    phrase.value='';gate.hidden=true;intro.hidden=true;covers.innerHTML=html;wireSymbols()
-    stage.classList.add('inside');collection.hidden=false;collection.querySelector('h2').focus()
-  }catch{
-    if(id===attempt){note.textContent='try again';phrase.select()}
-  }
-}
+wireSymbols()
 byId('back').onclick=reset
 async function type(){
   const name=title.textContent,line=tag.textContent
