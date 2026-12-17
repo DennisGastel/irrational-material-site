@@ -1,10 +1,261 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0a"><meta name="description" content="leave room for the noise."><title>Irrational Material</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0a0a"><meta name="description" content="some noise is good"><title>Irrational Material</title><style>
 :root{color-scheme:dark;--ivory:#e5e5e5;--muted:#a3a3a3}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0a0a0a;color:var(--ivory)}body{padding:20px;font-family:"Courier New",monospace}main{position:relative;isolation:isolate;min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);border:1px solid #262626;display:grid;grid-template-rows:1fr auto 1fr;align-items:center;justify-items:center;overflow:hidden;padding:30px 16px}#noise{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}.intro{grid-row:2;text-align:center;width:100%;padding:36px 12px;background:radial-gradient(ellipse closest-side,#0a0a0af5 40%,#0a0a0acc 70%,transparent 100%)}h1{font-size:clamp(21px,5vw,43px);line-height:1.25;letter-spacing:-.045em;font-weight:400;margin:0;min-height:1.25em}#tag{font-size:13px;letter-spacing:.025em;color:var(--muted);margin:14px 0 0;min-height:1.5em}#cursor{color:#a3a3a3}.worlds{grid-row:3;align-self:end;z-index:1;background:#0a0a0ae8;padding:9px 13px}.worlds{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;font:11px/1.6 "Courier New",monospace;letter-spacing:.01em;color:var(--muted);text-align:center}.worlds a{color:inherit;text-decoration:none;white-space:nowrap;transition:color .2s}.worlds a[aria-current="page"],.worlds a:hover{color:var(--ivory)}.worlds a:focus-visible{outline:1px solid currentColor;outline-offset:4px}.worlds span{opacity:.45}@media(max-width:600px){.worlds{gap:6px 9px;font-size:10px}}@media(max-width:600px){body{padding:9px}main{min-height:calc(100svh - 18px);padding:20px 8px}}@media(prefers-reduced-motion:reduce){#cursor{display:none}}
-</style></head><body><main id="stage"><canvas id="noise" aria-hidden="true"></canvas><section class="intro" aria-label="Irrational Material. Leave room for the noise."><h1><span id="typed">irrational material</span><span id="cursor" aria-hidden="true"></span></h1><p id="tag">leave room for the noise.</p></section><nav class="worlds" aria-label="Other projects"><a href="https://meand.world/">meand</a><span aria-hidden="true">·</span><a href="https://irrationalmaterial.space/" aria-current="page">irrational material</a><span aria-hidden="true">·</span><a href="https://powderbunnies.com/">powder bunnies</a></nav></main><script>
-const stage=document.getElementById("stage"),canvas=document.getElementById("noise"),ctx=canvas.getContext("2d");
-function random(n){let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
-function draw(){if(!ctx)return;const w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.scale(dpr,dpr);const spacing=Math.max(17,Math.min(34,w/45));for(let row=0;row<=Math.ceil(h/spacing);row++){for(let col=0;col<=Math.ceil(w/spacing);col++){let x=col*spacing,y=row*spacing,id=col*19+row*43+2,order=Math.max(0,Math.min(1,(x/w+y/h-.6)/1.3)),noise=1-order;if(random(id+3)<Math.max(0,.62-order*.8))continue;let size=spacing*(.43+order*.48);ctx.save();ctx.translate(x+(random(id+1)-.5)*spacing*noise*1.5,y+(random(id+2)-.5)*spacing*noise*1.5);ctx.rotate((random(id+4)-.5)*noise*1.3);ctx.fillStyle="rgba(200,197,185,"+(.045+random(id+5)*.095+order*.09)+")";ctx.fillRect(-size/2,-size/2,size,size);ctx.restore()}}}
-draw();if("ResizeObserver"in window)new ResizeObserver(draw).observe(stage);else addEventListener("resize",draw);
-const title=document.getElementById("typed"),tag=document.getElementById("tag"),cursor=document.getElementById("cursor");if(!matchMedia("(prefers-reduced-motion: reduce)").matches){title.textContent="";tag.textContent="";cursor.textContent="|";let i=0,j=0,t="irrational material",s="leave room for the noise.";function type(){title.textContent=t.slice(0,++i);if(i<t.length)setTimeout(type,65+Math.random()*100);else setTimeout(sub,450)}function sub(){tag.textContent=s.slice(0,++j);if(j<s.length)setTimeout(sub,55+Math.random()*60);else cursor.style.opacity="0"}setTimeout(type,400)}
+#stage{touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage:focus-visible{outline:1px solid #888}
+@media(max-width:420px){.worlds{padding:8px 3px;gap:5px;font-size:clamp(8px,2.6vw,10px)}#tag{font-size:12px}}
+
+[hidden]{display:none!important}
+#odd{position:absolute;width:44px;height:44px;transform:translate(-50%,-50%);border:none;background:none;cursor:pointer}
+#gate{margin-top:14px}
+#phrase{background:none;color:var(--ivory);text-align:center;font:16px monospace;letter-spacing:.22em;outline:none;border:0;width:min(210px,70vw)}
+#note{display:block;font-size:11px;color:#c1aa94;margin:8px 0}
+#collection{grid-row:2;text-align:center}
+#covers{display:flex;justify-content:center;gap:clamp(24px,9vw,160px)}
+figure{margin:0;width:clamp(112px,30vw,230px)}
+figure svg{width:80%;transition:transform .35s}
+
+figcaption{font-size:clamp(10px,1.25vw,13px);margin-top:20px}
+#back{background:none;border:none;color:#aaa;font:12px monospace;cursor:pointer;margin-top:50px;padding:12px}
+#collection h2{font:11px monospace;color:#aaa;letter-spacing:.32em;margin:0 0 48px}
+.inside #noise{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+#noise{transition:opacity .85s}
+#collection{animation:appear 1.2s ease both}
+@keyframes appear{0%,30%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+}
+
+#covers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,6vh,60px) clamp(26px,7vw,110px)}
+figure{width:clamp(82px,16vw,158px)}
+figure svg{width:min(74%,14svh)}
+figcaption{margin-top:10px;font-size:12px}
+#collection h2{margin-bottom:5svh;letter-spacing:.18em}
+#back{margin-top:4svh}
+.inside{touch-action:auto}
+@media(max-width:550px){#covers{grid-template-columns:repeat(2,1fr);gap:3svh 16vw}figure svg{width:min(74%,10svh)}}
+#covers figcaption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+#covers figure{cursor:pointer;touch-action:manipulation;padding:12px 0;transition:opacity .45s}
+#covers figure:focus-visible{outline:1px dashed #999;outline-offset:3px}
+#covers svg{display:block;margin:auto;overflow:visible}
+#covers.absorb figure:not(:last-child){opacity:.18}
+#covers figure.active{color:#fff8db}
+#collection h2:focus{outline:none}
+@media(prefers-reduced-motion:reduce){#covers figure{transition:none}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%230a0a0a%22/%3E%3Cpath%20fill%3D%22%23dfdbce%22%20d%3D%22M3%203h11v11H3zM18%203h11v11H18zM3%2018h11v11H3z%22/%3E%3Crect%20x%3D%2218%22%20y%3D%2218%22%20width%3D%2211%22%20height%3D%2211%22%20fill%3D%22%23dfdbce%22%20transform%3D%22rotate%2819%2023.5%2023.5%29%22/%3E%3C/svg%3E%0A"></head><body><main id="stage" tabindex="0" aria-label="Irrational Material. Hold Space or press and hold to align the squares."><canvas id="noise" aria-hidden="true"></canvas><section class="intro" aria-label="Irrational Material. some noise is good"><h1><span id="typed">irrational material</span><span id="cursor" aria-hidden="true"></span></h1><p id="tag">some noise is good</p>
+<form id="gate" hidden><input id="phrase" type="password" aria-label="Password" autocomplete="off" enterkeyhint="go" required maxlength="128"><output id="note" aria-live="polite"></output></form></section>
+<button id="odd" aria-label="Open entrance" hidden></button>
+<section id="collection" hidden><h2 tabindex="-1">01 / Irrational Material</h2><div id="covers"></div><button id="back">← return</button></section><nav class="worlds" aria-label="Other projects"><a href="https://meand.world/">meand</a><span aria-hidden="true">·</span><a href="https://irrationalmaterial.space/" aria-current="page">irrational material</a><span aria-hidden="true">·</span><a href="https://powderbunnies.com/">powder bunnies</a></nav></main>
+<script>
+const stage=document.querySelector('#stage'), canvas=document.querySelector('#noise')
+const ctx=canvas.getContext('2d'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const seed=Math.random()*10000
+function random(n){const x=Math.sin(seed+n*127.1)*43758.5453;return x-Math.floor(x)}
+let cells=[],spacing,w,h,px=-999,py=-999,held=null,frame=0,last=0
+function request(){if(!frame)frame=requestAnimationFrame(draw)}
+
+const byId=id=>document.getElementById(id)
+const oddButton=byId('odd'),gate=byId('gate'),phrase=byId('phrase'),note=byId('note')
+const intro=document.querySelector('.intro'),collection=byId('collection'),covers=byId('covers')
+let timer,armed=false,attempt=0,typing=true
+function arm(){
+  if(!gate.hidden||!collection.hidden)return
+  armed=true;oddButton.hidden=false; request()
+}
+function layout(){
+  w=stage.clientWidth; h=stage.clientHeight
+  const scale=Math.min(devicePixelRatio,2)
+  canvas.width=w*scale; canvas.height=h*scale; ctx.scale(scale,scale)
+  spacing=Math.max(17,Math.min(34,w/45))
+  const cols=Math.floor(w/spacing),rows=Math.floor(h/spacing)
+  cells=[]
+  for(let i=0;i<cols*rows;i++){
+    const col=i%cols,row=Math.floor(i/cols),r=k=>random(i*7+k)
+    const x=w/2+(col-(cols-1)/2)*spacing,y=h/2+(row-(rows-1)/2)*spacing
+    const odd=col===Math.floor(cols*.74)&&row===Math.floor(rows*.28)
+    const order=Math.max(0,Math.min(1,(x/w+y/h-.6)/1.3))
+    const jitter=spacing*(1-order)*1.45
+    cells.push({x,y,odd,dx:(r(1)-.5)*jitter,dy:(r(2)-.5)*jitter,
+      angle:(r(3)-.5)*(1-order)*1.4,size:.43+order*.46,
+      alpha:r(4)<.62-order*.8?0:.045+r(5)*.095+order*.085,amount:0})
+  }
+  const mark=cells.find(c=>c.odd)
+  oddButton.style.left=(mark.x+.12*spacing)+'px'
+  oddButton.style.top=(mark.y-.09*spacing)+'px'
+  request()
+}
+function draw(now){
+  frame=0
+  const dt=Math.min(64,now-last);last=now
+  ctx.clearRect(0,0,w,h)
+  ctx.fillStyle='#cdc8bc'
+  let moving=false
+  for(const c of cells){
+    const d=Math.hypot(px-c.x,py-c.y)
+    const t=Math.max(0,Math.min(1,2-d/(spacing*3.5)))
+    const target=held!==null||armed||!gate.hidden?1:t*t*(3-2*t)
+    c.amount+=reduced.matches?target-c.amount:(target-c.amount)*(1-Math.exp(-dt/(target>c.amount?100:380)))
+    if(Math.abs(target-c.amount)<.002)c.amount=target
+    else moving=true
+    const a=c.amount,b=1-a
+    ctx.globalAlpha=c.odd? .28+.43*a:c.alpha*b+.164*a
+    if(!ctx.globalAlpha)continue
+    const side=spacing*(c.odd? .69:c.size*b+.71*a)
+    ctx.save()
+    ctx.translate(c.x+(c.odd? .12*spacing:c.dx*b),c.y+(c.odd?-.09*spacing:c.dy*b))
+    ctx.rotate(c.odd? .33:c.angle*b)
+    ctx.fillRect(-side/2,-side/2,side,side)
+    ctx.restore()
+  }
+  if(moving)request()
+}
+function point(e){
+  const box=canvas.getBoundingClientRect()
+  px=e.clientX-box.left;py=e.clientY-box.top;request()
+}
+function clearPoint(){px=py=-999;request()}
+function release(){clearTimeout(timer);held=null;clearPoint()}
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.target.closest('nav'))point(e)})
+stage.addEventListener('pointerleave',clearPoint)
+stage.addEventListener('pointerdown',e=>{
+  if(!gate.hidden||!collection.hidden||e.target.closest('button'))return
+  if(armed){armed=false;oddButton.hidden=true;request();return}
+  if(e.button||!e.isPrimary||e.target.closest('nav'))return
+  timer=setTimeout(arm,450);held=e.pointerId;stage.setPointerCapture(held);point(e)
+})
+for(const name of ['pointerup','pointercancel','lostpointercapture'])
+  stage.addEventListener(name,e=>{if(held===e.pointerId)release()})
+addEventListener('blur',release)
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){reset();return}
+  if(!gate.hidden||!collection.hidden)return
+  if(e.code==='Space'&&[stage,document.body].includes(e.target)){
+    e.preventDefault();if(!e.repeat){held='space';timer=setTimeout(arm,450);request()}
+  }
+})
+addEventListener('keyup',e=>{if(e.code==='Space'&&held==='space')release()})
+new ResizeObserver(layout).observe(stage)
+const title=document.querySelector('#typed'),tag=document.querySelector('#tag'),cursor=document.querySelector('#cursor')
+
+const originalTitle=title.textContent,originalLine=tag.textContent
+function finishTyping(){
+  typing=false;title.textContent=originalTitle;tag.textContent=originalLine;cursor.textContent=''
+}
+
+let stopMotion=()=>{}
+function wireSymbols(){
+  const figures=[...covers.querySelectorAll('figure')]
+  const spin=(angle)=>'rotate('+angle+' 60 60)'
+  const shift=(x,y)=>'translate('+x+' '+y+')'
+  figures.forEach((figure,index)=>{
+    const svg=figure.querySelector('svg')
+    const name=figure.querySelector('figcaption').textContent
+    figure.tabIndex=0
+    figure.setAttribute('role','button')
+    figure.setAttribute('aria-label',name)
+    svg.setAttribute('aria-hidden','true')
+    const original=svg.innerHTML
+    let x=0,y=0
+    function follow(e){
+      const b=figure.getBoundingClientRect()
+      x=(e.clientX-b.left)/b.width-.5
+      y=(e.clientY-b.top)/b.height-.5
+    }
+    function play(){
+      stopMotion()
+      figure.classList.add('active')
+      covers.classList.toggle('absorb',index===5)
+      const parts=[...svg.children]
+      let frame
+      const start=performance.now()
+      stopMotion=()=>{
+        cancelAnimationFrame(frame)
+        figure.classList.remove('active')
+        covers.classList.remove('absorb')
+        svg.innerHTML=original
+        stopMotion=()=>{}
+      }
+      function draw(now){
+        const u=Math.min(1,(now-start)/2200)
+        if(u>=1){stopMotion();return}
+        const a=Math.sin(Math.PI*u), phase=u*Math.PI*2
+        const transform=(i,t)=>parts[i].setAttribute('transform',t)
+        if(!reduced.matches)switch(index){
+          case 0:{
+            const wave=a*Math.sin(phase*3)*22
+            parts[0].setAttribute('d','M8 60H34L48 '+(27+wave)+'L69 '+(93-wave)+'L83 60H112')
+            break
+          }
+          case 1: transform(1,spin(720*(u-Math.sin(phase)/(2*Math.PI))));break
+          case 2: transform(0,shift(a*(x*36+9*Math.sin(phase*2)),a*(y*34+4*Math.sin(phase*3))));break
+          case 3:
+            transform(0,shift(a*9*Math.sin(phase*9),a*8*Math.cos(phase*7))+spin(a*17*Math.cos(phase*6)))
+            transform(1,shift(a*14*Math.cos(phase*8),a*15*Math.sin(phase*5))+'rotate('+(19+45*a*Math.sin(phase*7))+' 84 84)')
+            break
+          case 4:{
+            const growth=1-.92*Math.sin(Math.PI*u*2)**2
+            transform(0,'translate(60 84) scale('+Math.sqrt(growth)+' '+growth+') translate(-60 -84)')
+            break
+          }
+          case 5:transform(0,'translate(60 60) scale('+(1+.27*a)+') translate(-60 -60)');break
+        }
+        frame=requestAnimationFrame(draw)
+      }
+      frame=requestAnimationFrame(draw)
+    }
+    figure.onpointerenter=e=>{if(e.pointerType==='mouse'){follow(e);play()}}
+    figure.onpointermove=follow
+    figure.onclick=play
+    figure.onkeydown=e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)play()}
+    }
+  })
+}
+function reset(){
+  attempt++;release();armed=false;oddButton.hidden=true
+  stage.classList.remove('inside');collection.hidden=true;stopMotion();covers.replaceChildren()
+  gate.hidden=true;phrase.value='';note.textContent='';intro.hidden=false;tag.hidden=false
+  stage.focus()
+}
+oddButton.onclick=()=>{
+  finishTyping();release();armed=false;oddButton.hidden=true
+  tag.hidden=true;gate.hidden=false;phrase.focus()
+}
+async function decrypt(text){
+  const bytes=Uint8Array.from(atob('/JQjYYD2PV6jpM0D5dJZh5wfr0+XSUJu3EPD2ATnrYQ8anW7YoMqsB7F9O9972C2MNprQkHk5eaFDVQ52ZSDercIIfjZvJ3J866UIbpkigLy+wAwgDyqi53jbGW7dnn/NnVp7RLMsgw1MeFsu8YYjIgJRuMxBVXLgUwlo9EjgVGRsNNlZg8vjekgLb7A3xSaRco/7riYN1JBPH/RhSQO5bkiAeow5BTJ5rXi7p7KhBWM6N2Hh9C0QbQje/jvGLUYcMoTJ9mNyxgM/1AcVNBcwuKWGbawBhmzUI8e2H4ZXiDkgxXuuClIOl6dG+LGbjrFpYlbvLY3q0qScidDGBUq0KTinwoevaN2AYECoA3ZtHWmPOzsh9ioPFF7J8xheS8zzrxF2ELn0YCPVNDAJ7HQmVO6dKTVlb8rubek/fCJXtoKbQmnF8y5KIQ3hJKU9ucXE+EBS4NFcsjohKRZI3BfUkCGqCPv/C3dP+vdGgGVPIJ52wsl6UKFcAgHD6A1B9kRD1d8NALHmmOZss5HO7QVy+cA7VkZaLviLafBvyYWSOsbX+DlW3lReoi8OrVEMlk/HGo26pZjFkvdyBjnjwmtugLo1mhRHM9Y02H/3ShnpWAEY24X1I1Kn26U0aKU4XSAFJAeZRIuTHtahjjW1/fNCSxkHMM7Oosm8SO8BtBYHLtMuXzN7IB9eMH6aZ3mRN8fEcRvo9en9HgSuFw6kYqmHw/ke7iwTK1rbR9LElUEzcKbBdOQ9CuOIRAd2RQW7ClRKIF04kpN44oyE0mhFQy+Kg+xXgVLqBwwdHIW2FJPuUS3BWKMOTJLsNd3r6doFA8SPES+GseVb/9dzy1b2K99CrZfoBaHu528435+2B62QmwikoIfKeXWyMdfZ3lTu1zMkAqMiAHKlWPULzu0l2MjT/a9/CGOal2WKIayUgCEirgFQe1evBdsi0kV0c1El2ss9JdMnFq/kaFELSSef6G5PVsLqAMgBE2ROrWzu411veV2HFMYLj1w2TrVn+wQmGPYqi1CuJ4j0O1CHaDqaPuk44GzLdHljaRiefHDpRKedDRk10qG1Lzjto6KPCMhIGVYEhsEZLqeoRtVjW+qvjsLcE69u2f1zRGpJDb+kmF7ngJa/DcHZEiUGLFrZBdwHMoF4xIryn1GrOx7mPDUPN33z9uSpj/vom1FGAxLcx6rbxK5/DfXfnHyZ/R4p2/KFjBZYB3/oj50g2viLZg2Snmaogb81kdfLaUm/tvDkYc1VLTB0fDVhsrSywrZx7c6GZVmnl8JIHTxclhC/HBAz6MhAcOwnI3k5Yct+ZSEHenshjiXk1KgYTI1mDvQACG1XaREg3IL31xYmlERZ/bIgDrdds74Tvv5HOeeC0o5tbJlr9Bvk7Cu2gqu5Mr3rwFEae14hjlQYV82gTzkT/tvFZMy8PZkrXIGYn03tTJPixXl1CiayDHfEdw9YPoJbXb8C/4f33yPFrkjhJ+8kJmE+rlySGUaqhyxaG6yIlZKAsQz+8pbp2PTTripcb+OtjFEn1cagbTMEi1nrN3o93C02Tyh2Gs+XHqASRmmwQZev3RhBMZ85uCvYp6uc5NUbGLmKcuUFkLKBbdd7BpUyFGsGayRuxnjqjobWyRotAE/vvC3Ul7bfqwIGA3Mh4c2SZvvD7Aasy1NnJNkA/eR8LCCOQdREWdg3wCzR3BYcmGwFNXtozNxvdoHOwvZr72naY+bOW85zEERIGbv8/MbGwHrnZu9PAB4aA2MO+yu0eoFpNVvTh5u9cMcLCj9SRRiyYQ8FVgq88vPYCBJIqdepoURwaGZPzBZN/z/Kzpsct7fyg66vRj4pZ0/rPrScxm+yitOueh/7TwuXDw6ZCKEEsE9MJZtcmWlA5x7lW72g7eKIyhQo1i7xQyT1q53wTMQds02Smw2it8m77EkKVvmt4x2YEG2uc4gasjGlMfEumf89EMOBkPyryYdNM5J/OQB+mtNj5F6'),c=>c.charCodeAt(0))
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(text),'PBKDF2',false,['deriveKey'])
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28)))
+}
+gate.onsubmit=async e=>{
+  e.preventDefault()
+  const id=++attempt
+  note.textContent=''
+  if(!window.crypto?.subtle){note.textContent='Open in a secure browser.';return}
+  try{
+    const html=await decrypt(phrase.value)
+    if(id!==attempt)return
+    phrase.value='';gate.hidden=true;intro.hidden=true;covers.innerHTML=html;wireSymbols()
+    stage.classList.add('inside');collection.hidden=false;collection.querySelector('h2').focus()
+  }catch{
+    if(id===attempt){note.textContent='try again';phrase.select()}
+  }
+}
+byId('back').onclick=reset
+async function type(){
+  const name=title.textContent,line=tag.textContent
+  title.textContent=tag.textContent='';cursor.textContent='|'
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+  await wait(300)
+  const slip=Math.random()<.32
+  for(const char of name){
+    if(!typing)return; if(slip&&title.textContent==='irrational mat'){
+      title.textContent+='r';await wait(235);if(!typing)return;title.textContent=title.textContent.slice(0,-1);await wait(115);if(!typing)return
+    }
+    title.textContent+=char;await wait(60+Math.random()*80)
+  }
+  cursor.textContent='';await wait(320)
+  for(const char of line){if(!typing)return;tag.textContent+=char;await wait(40+Math.random()*50)}
+}
+if(!reduced.matches)type()
 </script></body></html>
